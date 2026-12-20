@@ -16,7 +16,10 @@ if not (source / "assets" / "THIRD_PARTY_NOTICES.md").is_file():
 target.mkdir(parents=True, exist_ok=False)
 try:
     shutil.copytree(source, target, dirs_exist_ok=True)
-    shutil.copyfile(root / "frontend/public/REACT_THREE_FIBER_LICENSE.txt", target / "REACT_THREE_FIBER_LICENSE.txt")
+    shutil.copyfile(
+        root / "frontend/public/REACT_THREE_FIBER_LICENSE.txt",
+        target / "REACT_THREE_FIBER_LICENSE.txt",
+    )
     subprocess.run([sys.executable, "-m", "build", "--no-isolation"], cwd=root, check=True)
 finally:
     # Only remove the generated web directory under this repository.
