@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "id": "thermal",
+  "name": "Thermal analytical design",
+  "variables": [
+    {
+      "id": "area",
+      "name": "",
+      "kind": "continuous",
+      "lower": 0.01,
+      "upper": 0.5,
+      "initial": 0.1,
+      "categories": [],
+      "unit": "m²",
+      "description": "",
+      "scale": null
+    },
+    {
+      "id": "thickness",
+      "name": "",
+      "kind": "continuous",
+      "lower": 0.001,
+      "upper": 0.05,
+      "initial": 0.01,
+      "categories": [],
+      "unit": "m",
+      "description": "",
+      "scale": null
+    }
+  ],
+  "objectives": [
+    {
+      "id": "temperature",
+      "direction": "min",
+      "unit": "°C",
+      "description": "",
+      "source": "evaluator"
+    },
+    {
+      "id": "mass",
+      "direction": "min",
+      "unit": "kg",
+      "description": "",
+      "source": "evaluator"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "temperature_limit",
+      "kind": "inequality",
+      "tolerance": 1e-8,
+      "scale": 75.0,
+      "unit": "K",
+      "description": ""
+    }
+  ],
+  "evaluator": "thermal",
+  "algorithm": {
+    "name": "nsga2",
+    "population": 24,
+    "mutation": 0.15,
+    "differential_weight": 0.8,
+    "crossover": 0.9,
+    "elitism": 1,
+    "penalty": 100.0,
+    "constraint_method": "dominance"
+  },
+  "seed": 42,
+  "budget": 200,
+  "termination": {
+    "generations": 1000,
+    "seconds": 60.0,
+    "tolerance": 1e-8,
+    "stagnation": null,
+    "evaluation_timeout": 10.0
+  },
+  "metadata": {},
+  "robust": null
+}

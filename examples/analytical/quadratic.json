@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "id": "quadratic",
+  "name": "Quadratic",
+  "variables": [
+    {
+      "id": "x1",
+      "name": "",
+      "kind": "continuous",
+      "lower": -5.0,
+      "upper": 5.0,
+      "initial": 0.0,
+      "categories": [],
+      "unit": "1",
+      "description": "",
+      "scale": null
+    },
+    {
+      "id": "x2",
+      "name": "",
+      "kind": "continuous",
+      "lower": -5.0,
+      "upper": 5.0,
+      "initial": 0.0,
+      "categories": [],
+      "unit": "1",
+      "description": "",
+      "scale": null
+    }
+  ],
+  "objectives": [
+    {
+      "id": "f1",
+      "direction": "min",
+      "unit": "1",
+      "description": "",
+      "source": "evaluator"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "sum",
+      "kind": "inequality",
+      "tolerance": 1e-8,
+      "scale": 3.0,
+      "unit": "1",
+      "description": ""
+    }
+  ],
+  "evaluator": "quadratic",
+  "algorithm": {
+    "name": "slsqp",
+    "population": 24,
+    "mutation": 0.15,
+    "differential_weight": 0.8,
+    "crossover": 0.9,
+    "elitism": 1,
+    "penalty": 100.0,
+    "constraint_method": "dominance"
+  },
+  "seed": 42,
+  "budget": 200,
+  "termination": {
+    "generations": 1000,
+    "seconds": 60.0,
+    "tolerance": 1e-8,
+    "stagnation": null,
+    "evaluation_timeout": 10.0
+  },
+  "metadata": {},
+  "robust": null
+}

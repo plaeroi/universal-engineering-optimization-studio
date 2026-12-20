@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "id": "beam",
+  "name": "Beam analytical design",
+  "variables": [
+    {
+      "id": "width",
+      "name": "",
+      "kind": "continuous",
+      "lower": 0.01,
+      "upper": 0.2,
+      "initial": 0.05,
+      "categories": [],
+      "unit": "m",
+      "description": "",
+      "scale": null
+    },
+    {
+      "id": "height",
+      "name": "",
+      "kind": "continuous",
+      "lower": 0.02,
+      "upper": 0.3,
+      "initial": 0.1,
+      "categories": [],
+      "unit": "m",
+      "description": "",
+      "scale": null
+    }
+  ],
+  "objectives": [
+    {
+      "id": "mass",
+      "direction": "min",
+      "unit": "kg",
+      "description": "",
+      "source": "evaluator"
+    },
+    {
+      "id": "deflection",
+      "direction": "min",
+      "unit": "m",
+      "description": "",
+      "source": "evaluator"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "stress",
+      "kind": "inequality",
+      "tolerance": 1e-8,
+      "scale": 250000000.0,
+      "unit": "Pa",
+      "description": ""
+    },
+    {
+      "id": "deflection_limit",
+      "kind": "inequality",
+      "tolerance": 1e-8,
+      "scale": 0.005,
+      "unit": "m",
+      "description": ""
+    }
+  ],
+  "evaluator": "beam",
+  "algorithm": {
+    "name": "nsga2",
+    "population": 24,
+    "mutation": 0.15,
+    "differential_weight": 0.8,
+    "crossover": 0.9,
+    "elitism": 1,
+    "penalty": 100.0,
+    "constraint_method": "dominance"
+  },
+  "seed": 42,
+  "budget": 200,
+  "termination": {
+    "generations": 1000,
+    "seconds": 60.0,
+    "tolerance": 1e-8,
+    "stagnation": null,
+    "evaluation_timeout": 10.0
+  },
+  "metadata": {},
+  "robust": null
+}

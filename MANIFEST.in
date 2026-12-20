@@ -1,0 +1,15 @@
+include LICENSE README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md START_UEOS.cmd
+include requirements-windows-py314.lock.txt
+recursive-include scripts *.py
+recursive-include .github/workflows *.yml
+recursive-include src/ueos/web *
+recursive-include docs *.md *.json
+recursive-include examples *.py *.json
+recursive-include tests *.py
+include frontend/package.json frontend/package-lock.json frontend/tsconfig.json frontend/vite.config.ts
+include frontend/playwright.config.ts frontend/index.html
+recursive-include frontend/src *.ts *.tsx *.css
+recursive-include frontend/e2e *.ts
+global-exclude __pycache__ *.py[cod] *.tsbuildinfo
+
+include frontend/public/REACT_THREE_FIBER_LICENSE.txt

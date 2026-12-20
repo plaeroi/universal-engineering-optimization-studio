@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "id": "electrical",
+  "name": "Electrical analytical design",
+  "variables": [
+    {
+      "id": "resistance",
+      "name": "",
+      "kind": "continuous",
+      "lower": 100.0,
+      "upper": 10000.0,
+      "initial": 1000,
+      "categories": [],
+      "unit": "Ω",
+      "description": "",
+      "scale": null
+    },
+    {
+      "id": "capacitance",
+      "name": "",
+      "kind": "continuous",
+      "lower": 1e-8,
+      "upper": 0.0001,
+      "initial": 1e-6,
+      "categories": [],
+      "unit": "F",
+      "description": "",
+      "scale": null
+    }
+  ],
+  "objectives": [
+    {
+      "id": "cutoff_error",
+      "direction": "min",
+      "unit": "Hz",
+      "description": "",
+      "source": "evaluator"
+    },
+    {
+      "id": "power",
+      "direction": "min",
+      "unit": "W",
+      "description": "",
+      "source": "evaluator"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "power_limit",
+      "kind": "inequality",
+      "tolerance": 1e-8,
+      "scale": 0.25,
+      "unit": "W",
+      "description": ""
+    }
+  ],
+  "evaluator": "electrical",
+  "algorithm": {
+    "name": "nsga2",
+    "population": 24,
+    "mutation": 0.15,
+    "differential_weight": 0.8,
+    "crossover": 0.9,
+    "elitism": 1,
+    "penalty": 100.0,
+    "constraint_method": "dominance"
+  },
+  "seed": 42,
+  "budget": 200,
+  "termination": {
+    "generations": 1000,
+    "seconds": 60.0,
+    "tolerance": 1e-8,
+    "stagnation": null,
+    "evaluation_timeout": 10.0
+  },
+  "metadata": {},
+  "robust": null
+}

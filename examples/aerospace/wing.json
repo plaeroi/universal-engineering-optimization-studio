@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "id": "wing",
+  "name": "Wing analytical design",
+  "variables": [
+    {
+      "id": "area",
+      "name": "",
+      "kind": "continuous",
+      "lower": 5.0,
+      "upper": 50.0,
+      "initial": 20,
+      "categories": [],
+      "unit": "m²",
+      "description": "",
+      "scale": null
+    },
+    {
+      "id": "aspect_ratio",
+      "name": "",
+      "kind": "continuous",
+      "lower": 3.0,
+      "upper": 15.0,
+      "initial": 8,
+      "categories": [],
+      "unit": "1",
+      "description": "",
+      "scale": null
+    },
+    {
+      "id": "cl",
+      "name": "",
+      "kind": "continuous",
+      "lower": 0.2,
+      "upper": 1.2,
+      "initial": 0.5,
+      "categories": [],
+      "unit": "1",
+      "description": "",
+      "scale": null
+    }
+  ],
+  "objectives": [
+    {
+      "id": "drag",
+      "direction": "min",
+      "unit": "N",
+      "description": "",
+      "source": "evaluator"
+    },
+    {
+      "id": "weight_proxy",
+      "direction": "min",
+      "unit": "kg",
+      "description": "",
+      "source": "evaluator"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "lift",
+      "kind": "inequality",
+      "tolerance": 1e-8,
+      "scale": 15000.0,
+      "unit": "N",
+      "description": ""
+    },
+    {
+      "id": "span",
+      "kind": "inequality",
+      "tolerance": 1e-8,
+      "scale": 20.0,
+      "unit": "m",
+      "description": ""
+    },
+    {
+      "id": "stall",
+      "kind": "inequality",
+      "tolerance": 1e-8,
+      "scale": 1.2,
+      "unit": "1",
+      "description": ""
+    }
+  ],
+  "evaluator": "wing",
+  "algorithm": {
+    "name": "nsga2",
+    "population": 24,
+    "mutation": 0.15,
+    "differential_weight": 0.8,
+    "crossover": 0.9,
+    "elitism": 1,
+    "penalty": 100.0,
+    "constraint_method": "dominance"
+  },
+  "seed": 42,
+  "budget": 200,
+  "termination": {
+    "generations": 1000,
+    "seconds": 60.0,
+    "tolerance": 1e-8,
+    "stagnation": null,
+    "evaluation_timeout": 10.0
+  },
+  "metadata": {},
+  "robust": null
+}

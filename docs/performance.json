@@ -1,0 +1,104 @@
+{
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD64 Family 25 Model 124 Stepping 0, AuthenticAMD",
+    "logical_cpus": 12
+  },
+  "runtime": {
+    "python": "3.14.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "fastapi": "0.168.0",
+    "pydantic": "2.14.4"
+  },
+  "analytical_evaluation": {
+    "samples": 2000,
+    "seconds": 0.17969829999492504,
+    "per_second": 11129.765835606031
+  },
+  "algorithms": {
+    "random": {
+      "requested_budget": 120,
+      "calls": 120,
+      "state": "COMPLETED",
+      "termination": "evaluation_budget",
+      "seconds": 0.9548677999991924,
+      "calls_per_second": 125.6718469301211,
+      "evaluator_seconds": 0.03271140003926121,
+      "feasible": 120,
+      "best_first_normalized_objective": 0.026436008995089025
+    },
+    "de": {
+      "requested_budget": 120,
+      "calls": 120,
+      "state": "COMPLETED",
+      "termination": "evaluation_budget",
+      "seconds": 0.7103047000127845,
+      "calls_per_second": 168.9415823911065,
+      "evaluator_seconds": 0.029838600079528987,
+      "feasible": 120,
+      "best_first_normalized_objective": 0.18038702468646622
+    },
+    "ga": {
+      "requested_budget": 120,
+      "calls": 120,
+      "state": "COMPLETED",
+      "termination": "evaluation_budget",
+      "seconds": 0.7592094000137877,
+      "calls_per_second": 158.0591599601121,
+      "evaluator_seconds": 0.03040689992485568,
+      "feasible": 120,
+      "best_first_normalized_objective": 0.009001053564541618
+    },
+    "nsga2": {
+      "requested_budget": 120,
+      "calls": 120,
+      "state": "COMPLETED",
+      "termination": "evaluation_budget",
+      "seconds": 1.0209231000044383,
+      "calls_per_second": 117.54068450354225,
+      "evaluator_seconds": 0.034089599968865514,
+      "feasible": 120,
+      "best_first_normalized_objective": 4.218445221737874e-10
+    },
+    "slsqp": {
+      "requested_budget": 120,
+      "calls": 7,
+      "state": "COMPLETED",
+      "termination": "solver_converged",
+      "seconds": 0.03773229999933392,
+      "calls_per_second": 185.5174479192514,
+      "evaluator_seconds": 0.0020105000003241003,
+      "feasible": 7,
+      "best_first_normalized_objective": 0.0
+    },
+    "lbfgsb": {
+      "requested_budget": 120,
+      "calls": 12,
+      "state": "COMPLETED",
+      "termination": "solver_converged",
+      "seconds": 0.06760870001744479,
+      "calls_per_second": 177.49194995472018,
+      "evaluator_seconds": 0.003991100005805492,
+      "feasible": 12,
+      "best_first_normalized_objective": 4.9999999347357327e-17
+    },
+    "trust-constr": {
+      "requested_budget": 120,
+      "calls": 120,
+      "state": "COMPLETED",
+      "termination": "solver_converged",
+      "seconds": 0.6493083999957889,
+      "calls_per_second": 184.8120246107678,
+      "evaluator_seconds": 0.03515449978294782,
+      "feasible": 120,
+      "best_first_normalized_objective": 4.0817770796904854e-19
+    }
+  },
+  "api_testclient_health": {
+    "samples": 50,
+    "median_ms": 9.726299991598353,
+    "max_ms": 28.0112000182271,
+    "scope": "in-process ASGI, excludes TCP"
+  }
+}
