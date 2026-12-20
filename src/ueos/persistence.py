@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import json
-import os
 import sqlite3
+import sys
 import threading
 import time
 from collections.abc import Iterator
@@ -24,14 +24,14 @@ class Store:
         self.lease = open(str(self.path) + ".lock", "a+b")
         try:
             self.lease.seek(0)
-            if os.name == "nt":
+            if sys.platform == "win32":
                 import msvcrt
 
                 msvcrt.locking(self.lease.fileno(), msvcrt.LK_NBLCK, 1)
             else:
-                import fcntl  # type: ignore[import-not-found]
+                import fcntl
 
-                fcntl.flock(self.lease.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)  # type: ignore[attr-defined]
+                fcntl.flock(self.lease.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError as exc:
             self.lease.close()
             raise ValueError("database already owned by another UEOS engine; use its API") from exc
